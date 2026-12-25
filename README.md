@@ -6,6 +6,7 @@
 
 | 만들고 싶은 장면 | 시작할 곳 |
 |---|---|
+| PDF 논문에서 근거를 찾고 영어·한국어 설명 영상 만들기 | [PDF → Manim · AI 작업 순서](docs/pdf-to-animation.md) · [페이지 검색 도구](tools/pdf_index.py) |
 | 수식의 각 단계와 물리적 의미를 설명하기 | [수식·그래프·과학 시각화 원칙](docs/direction.md) |
 | 확대, 복귀, 사선도와 평면 투영을 결정하기 | [카메라 각도 표와 코드](docs/camera.md) |
 | 주제를 시간 순서와 화면 구성으로 나누기 | [샷 설계표와 예제 타임라인](docs/shot-plan.md) |
@@ -59,6 +60,17 @@ python -m manim -ql phase.py CircleToSine HelixViews
 
 - **기본 예제**는 `MathTypst`로 수식을 조판한다. 컴파일러가 Python 패키지에 들어 있어 별도 TeX 배포판 없이 실행할 수 있다.
 - **LaTeX 원문**을 `MathTex`로 렌더할 때는 `latex`와 `dvisvgm`이 필요하다. 로컬 Windows에는 MiKTeX, Ubuntu에는 `sudo apt-get install texlive-latex-extra texlive-fonts-recommended texlive-science dvisvgm`을 사용할 수 있다. 설치 후 `python -m manim checkhealth`로 확인한다. 사용자 지정 패키지나 글꼴은 사용하는 수식에 맞춰 추가한다.
+
+## PDF에서 필요한 페이지만 읽기
+
+개발 컨테이너에 Poppler를 포함했다. 기존 Ubuntu 환경에서는 `sudo apt-get install poppler-utils`로 설치한다. Windows에서는 Poppler의 `pdftotext`와 `pdftoppm`이 PATH에 있어야 한다.
+
+```bash
+python tools/pdf_index.py data/local/paper.pdf --pages 1-2 --limit 1500
+python tools/pdf_index.py data/local/paper.pdf --find '(12)' --context 2
+```
+
+쪽 번호는 PDF 첫 장이 1이다. 원문 텍스트 캐시는 `media/pdf/`에만 남는다. 수식과 그림은 해당 쪽을 이미지로 대조한다.
 
 ## 렌더와 검수
 
