@@ -1,0 +1,24 @@
+# Python and local tools
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+
+# Manim caches, LaTeX intermediates and renders
+media/
+*.log
+*.aux
+*.dvi
+*.xdv
+
+# Local assets and private data
+data/local/
+assets/local/
+.DS_Store
+Thumbs.db
