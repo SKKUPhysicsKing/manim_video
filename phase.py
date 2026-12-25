@@ -116,7 +116,7 @@ class CircleToSine(MovingCameraScene):
         self.wait(0.6)
         for end, description in (
             (PI / 2, "반 바퀴를 더 돌면 높이는 어떻게 바뀔까?"),
-            (3 * PI / 2, "반 바퀴를 더 돌면 높이가 1에서 −1로 바뀐다."),
+            (3 * PI / 2, "반 바퀴 뒤, 높이는 1에서 −1로 바뀐다."),
             (TAU, "한 바퀴를 돌면 높이가 다시 0이 되고 한 주기가 완성된다."),
         ):
             self.play(theta.animate.set_value(end), run_time=8 * (end - angle()) / TAU,
@@ -185,7 +185,7 @@ class HelixViews(ThreeDScene):
         projected = math("arrow.r ({{ theta : t }}, {{ sin theta : h }})", 43)
         projected.select("t").set_color(PHASE)
         projected.select("h").set_color(HEIGHT)
-        projected.to_edge(RIGHT, buff=0.72).set_y(3.25)
+        projected.to_edge(RIGHT, buff=1.20).set_y(3.14)
         self.play(formula.animate.shift((projected.width + 0.17) * LEFT), run_time=0.55)
         self.add_fixed_in_frame_mobjects(projected)
         self.play(FadeIn(projected), run_time=0.38)

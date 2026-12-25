@@ -1,6 +1,14 @@
 # 수식에서 그림으로 · Manim Video
 
-한국어 수학·과학 설명 영상을 만드는 Manim Community 프로젝트다. 첫 예제에서는 원 위의 높이를 그래프에 옮긴 다음, 나선의 시점을 돌려 같은 사인파를 다시 찾는다.
+흑백을 기본으로 수학·과학 설명 영상을 만든다. 유튜브용 영상은 관객이 직접 예측할 수 있는 장면으로 시작한다. 아래 예시는 충돌 한 번에서 모의 사건 18,000개의 방향 분포로, 다시 그 결과를 설명하는 파인만 도표로 이어진다.
+
+![왼쪽부터 충돌 직전의 입자, 구면의 두 영역, 파인만 도표](docs/abstract.jpg)
+
+[디자인 원칙](docs/design.md) · [유튜브 오프닝 설계](docs/opening.md) · [PDF 영상 제작](docs/pdf-to-animation.md)
+
+## Manim 예제
+
+원 위의 높이를 그래프에 옮긴 다음, 나선의 시점을 돌려 같은 사인파를 다시 찾는다.
 
 ![왼쪽은 단위원과 사인 그래프의 높이를 잇는 점선, 오른쪽은 같은 두 점을 표시한 나선의 사선 시점](docs/preview.jpg)
 
@@ -93,7 +101,7 @@ python -m manim -qh phase.py CircleToSine HelixViews
 | `-qm` | 1280 × 720 | 30 fps | 시간과 가독성 검토 |
 | `-qh` | 1920 × 1080 | 60 fps | 최종본 |
 
-[manim.cfg](manim.cfg)는 Cairo, 16:9, 1080p60과 짙은 남색 배경을 기본값으로 둔다. 새 장면 파일은 이 설정과 같은 폴더에 둔다. 하위 폴더라면 `--config_file manim.cfg`를 명시하고 모듈 경로도 확인한다. 최종 MP4는 `media/videos/phase/1080p60/`에 생성된다. `media/`와 `.venv/`는 Git에 포함되지 않는다.
+[manim.cfg](manim.cfg)는 Cairo, 16:9, 1080p60과 검은 배경을 기본값으로 둔다. 흰 배경은 `style.PAPER`의 전경색과 함께 선택한다. 새 장면 파일은 이 설정과 같은 폴더에 둔다. 하위 폴더라면 `--config_file manim.cfg`를 명시하고 모듈 경로도 확인한다. 최종 MP4는 `media/videos/phase/1080p60/`에 생성된다. `media/`와 `.venv/`는 Git에 포함되지 않는다.
 
 [테스트](tests/test_phase.py)는 원과 그래프의 높이, 끝·옆 방향의 투영, 타입세팅과 배치, 전경과 배경의 대비를 확인한다. 실제 재생 중 가림과 시선 이동은 [검수표](docs/direction.md)로 따로 점검한다.
 

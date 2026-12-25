@@ -28,6 +28,8 @@ id | PDF page + anchor | claim + condition | visual change | test | seconds | de
 S03 | p8 Eq.5 | y=sin θ on unit circle | rotate θ, project height | 0,π/2,π → 0,1,0 | 12 | S02
 ```
 
+For YouTube, put the [visual abstract](opening.md) in row S00. Reuse the same timeline. Record the first image, change, question, handoff and payoff ID. Select a renderer per shot. Keep the [monochrome palette](design.md) across tools. Check the first shot muted and at phone size.
+
 Open with an observable prediction. Work backward to the minimum prerequisites. Then show each step in dependency order, including the reason for each transformation. End on the opening comparison, its domain and a numerical or limiting check. Resolve conflicting notation at the source. Drop or qualify unresolved claims.
 
 ## 3. Compile the timeline
