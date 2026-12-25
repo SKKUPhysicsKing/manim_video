@@ -1,0 +1,15 @@
+{
+  "name": "Manim Community | mathematical animation",
+  "build": { "dockerfile": "Dockerfile" },
+  "postCreateCommand": "python -m venv .venv && .venv/bin/python -m pip install -r requirements.txt && .venv/bin/python -m pip check && .venv/bin/python -m unittest discover -s tests",
+  "remoteEnv": {
+    "PATH": "${containerWorkspaceFolder}/.venv/bin:${containerEnv:PATH}"
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python"
+      }
+    }
+  }
+}
